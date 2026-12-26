@@ -1,0 +1,401 @@
+@import "tailwindcss";
+
+/* =====================================================
+   GLOBAL TERMINAL THEME
+===================================================== */
+
+:root {
+
+  /* Background Colors */
+
+  --terminal-bg: #080808;
+  --terminal-panel: #141414;
+  --terminal-secondary: #1C1C1C;
+  --terminal-hover: #252525;  
+
+  /* Borders */
+
+  --terminal-border: #383838;
+  --terminal-border-light: #454545;
+
+  /* Primary Colors */
+
+  --terminal-amber: #FF9E1B;
+  --terminal-orange: #FF6600;
+  --terminal-cyan: #00CCFF;
+  --terminal-green: #00E676;
+  --terminal-red: #FF4545;
+
+  /* Text Colors */
+
+  --terminal-text: #E6E6E6;
+  --terminal-muted: #A3A3A3;
+  --terminal-white: #FFFFFF;
+
+  /* Typography */
+
+  --terminal-font:
+    'IBM Plex Mono',
+    'SFMono-Regular',
+    Consolas,
+    monospace;
+
+  font-family: var(--terminal-font);
+
+  color: var(--terminal-text);
+
+  background-color: var(--terminal-bg);
+
+  color-scheme: dark;
+
+  font-synthesis: none;
+
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =====================================================
+   TAILWIND THEME
+===================================================== */
+
+@theme inline {
+
+  --font-sans: var(--terminal-font);
+  --font-mono: var(--terminal-font);
+
+  --color-terminal-bg: var(--terminal-bg);
+  --color-terminal-panel: var(--terminal-panel);
+  --color-terminal-secondary: var(--terminal-secondary);
+  --color-terminal-hover: var(--terminal-hover);
+
+  --color-terminal-border: var(--terminal-border);
+
+  --color-terminal-amber: var(--terminal-amber);
+  --color-terminal-orange: var(--terminal-orange);
+  --color-terminal-cyan: var(--terminal-cyan);
+  --color-terminal-green: var(--terminal-green);
+  --color-terminal-red: var(--terminal-red);
+
+  --color-terminal-text: var(--terminal-text);
+  --color-terminal-muted: var(--terminal-muted);
+}
+
+/* =====================================================
+   GLOBAL LAYOUT
+===================================================== */
+
+html {
+  min-height: 100%;
+  background-color: var(--terminal-bg);
+}
+
+body {
+  margin: 0;
+
+  min-width: 320px;
+  min-height: 100vh;
+
+  background-color: var(--terminal-bg);
+
+  color: var(--terminal-text);
+
+  font-family: var(--terminal-font);
+
+  font-variant-numeric: tabular-nums;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* =====================================================
+   TEXT SELECTION
+===================================================== */
+
+::selection {
+  background-color: var(--terminal-amber);
+  color: #000000;
+}
+
+/* =====================================================
+   FOCUS STATES
+===================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--terminal-amber);
+  outline-offset: 3px;
+}
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #555555 #0D0D0D;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0D0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444444;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--terminal-amber);
+}
+
+/* =====================================================
+   DASHBOARD BACKGROUNDS
+===================================================== */
+
+.dashboard-terminal {
+  background-color: var(--terminal-bg);
+  color: var(--terminal-text);
+}
+
+.dashboard-terminal .bg-white {
+  background-color: var(--terminal-panel);
+}
+
+.dashboard-terminal .bg-gray-50,
+.dashboard-terminal .bg-slate-50 {
+  background-color: var(--terminal-secondary);
+}
+
+.dashboard-terminal .bg-gray-100,
+.dashboard-terminal .bg-slate-100 {
+  background-color: var(--terminal-hover);
+}
+
+.dashboard-terminal .bg-blue-50,
+.dashboard-terminal .bg-blue-50\/50 {
+  background-color: #211709;
+}
+
+.dashboard-terminal .bg-emerald-50 {
+  background-color: #062017;
+}
+
+/* =====================================================
+   DASHBOARD BORDERS
+===================================================== */
+
+.dashboard-terminal .border-gray-200,
+.dashboard-terminal .border-gray-300,
+.dashboard-terminal .border-slate-200,
+.dashboard-terminal .border-slate-300,
+.dashboard-terminal .border-\[\#d1d1d1\] {
+  border-color: var(--terminal-border);
+}
+
+.dashboard-terminal .border-blue-200 {
+  border-color: #694217;
+}
+
+.dashboard-terminal .border-emerald-200 {
+  border-color: #145C42;
+}
+
+/* =====================================================
+   PRIMARY TYPOGRAPHY
+===================================================== */
+
+.dashboard-terminal .text-slate-900,
+.dashboard-terminal .text-slate-800,
+.dashboard-terminal .text-gray-900,
+.dashboard-terminal .text-gray-800 {
+  color: var(--terminal-amber);
+}
+
+.dashboard-terminal .text-slate-700,
+.dashboard-terminal .text-gray-700 {
+  color: var(--terminal-text);
+}
+
+.dashboard-terminal .text-slate-600,
+.dashboard-terminal .text-gray-600 {
+  color: #CCCCCC;
+}
+
+.dashboard-terminal .text-slate-500,
+.dashboard-terminal .text-gray-500 {
+  color: var(--terminal-muted);
+}
+
+.dashboard-terminal .text-slate-400,
+.dashboard-terminal .text-gray-400 {
+  color: #929292;
+}
+
+/* =====================================================
+   ACCENT COLORS
+===================================================== */
+
+.dashboard-terminal .text-blue-600,
+.dashboard-terminal .text-blue-700,
+.dashboard-terminal .text-blue-800,
+.dashboard-terminal .text-\[\#0969C3\],
+.dashboard-terminal .text-\[\#12239E\] {
+  color: var(--terminal-cyan);
+}
+
+.dashboard-terminal .text-emerald-700,
+.dashboard-terminal .text-emerald-800 {
+  color: var(--terminal-green);
+}
+
+/* =====================================================
+   HOVER EFFECTS
+===================================================== */
+
+.dashboard-terminal .hover\:bg-gray-50:hover,
+.dashboard-terminal .hover\:bg-gray-100:hover,
+.dashboard-terminal .hover\:bg-slate-50:hover,
+.dashboard-terminal .hover\:bg-slate-100:hover,
+.dashboard-terminal .hover\:bg-blue-50:hover {
+  background-color: var(--terminal-hover);
+}
+
+.dashboard-terminal a:hover {
+  color: var(--terminal-amber);
+}
+
+/* =====================================================
+   RECHARTS
+===================================================== */
+
+.recharts-wrapper,
+.recharts-surface,
+.recharts-text {
+  font-family: var(--terminal-font);
+}
+
+.dashboard-terminal .recharts-cartesian-grid line {
+  stroke: #303030;
+}
+
+.dashboard-terminal .recharts-cartesian-axis-tick-value {
+  fill: #BBBBBB;
+}
+
+.dashboard-terminal .recharts-cartesian-axis-line {
+  stroke: #444444;
+}
+
+/* =====================================================
+   CERTIFICATE CAROUSEL
+===================================================== */
+
+.certificate-carousel {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.certificate-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+/* =====================================================
+   PDF CERTIFICATE RENDERING
+===================================================== */
+
+.react-pdf__Document {
+  width: 100%;
+}
+
+.react-pdf__Page {
+  background: white;
+}
+
+.react-pdf__Page__canvas {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+}
+
+/* =====================================================
+   LIGHT MODE
+===================================================== */
+
+.dashboard-light {
+  color-scheme: light;
+
+  background-color: #F2F2F2;
+  color: #0F172A;
+}
+
+/* =====================================================
+   DARK MODE
+===================================================== */
+
+.dashboard-terminal {
+  color-scheme: dark;
+}
+
+/* =====================================================
+   THEME TRANSITIONS
+===================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .dashboard-shell,
+  .dashboard-shell header,
+  .dashboard-shell footer,
+  .dashboard-shell section,
+  .dashboard-shell article,
+  .dashboard-shell dialog,
+  .dashboard-shell main {
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+}
+
+/* =====================================================
+   LIGHT MODE SCROLLBAR
+===================================================== */
+
+.dashboard-light,
+.dashboard-light * {
+  scrollbar-color: #B5B5B5 #F2F2F2;
+}
+
+.dashboard-light ::-webkit-scrollbar-track {
+  background: #F2F2F2;
+}
+
+.dashboard-light ::-webkit-scrollbar-thumb {
+  background: #B5B5B5;
+}
+
+.dashboard-light ::-webkit-scrollbar-thumb:hover {
+  background: #888888;
+}
